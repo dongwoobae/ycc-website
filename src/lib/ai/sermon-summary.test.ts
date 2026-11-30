@@ -75,7 +75,7 @@ describe('parseSermonSummary', () => {
 
 describe('generateSermonSummary', () => {
   const openAIBody = (payload: unknown) => ({
-    model: 'gpt-6.1-sol',
+    model: 'gpt-6.2-sol',
     output: [
       { type: 'reasoning', summary: [] },
       { type: 'message', role: 'assistant', content: [{ type: 'output_text', text: JSON.stringify(payload) }] },
@@ -95,19 +95,19 @@ describe('generateSermonSummary', () => {
     generateContentWithFallback.mockReset()
   })
 
-  it('summarizes with GPT-6.1 Sol first', async () => {
+  it('summarizes with GPT-6.2 Sol first', async () => {
     stubKeys()
     const fetchMock = vi.fn<typeof fetch>(async () => Response.json(openAIBody(valid)))
     vi.stubGlobal('fetch', fetchMock)
 
     const result = await generateSermonSummary('[00:00] 말씀', 600)
 
-    expect(result).toEqual({ ...valid, model: 'gpt-6.1-sol' })
+    expect(result).toEqual({ ...valid, model: 'gpt-6.2-sol' })
     expect(generateContentWithFallback).not.toHaveBeenCalled()
     const [url, init] = fetchMock.mock.calls[0]
     expect(String(url)).toBe('https://api.openai.com/v1/responses')
     const body = JSON.parse(String(init?.body))
-    expect(body.model).toBe('gpt-6.1-sol')
+    expect(body.model).toBe('gpt-6.2-sol')
     expect(body.store).toBe(false)
     expect(body.prompt_cache_options).toEqual({ mode: 'explicit' })
     expect(body.text.format).toMatchObject({ type: 'json_schema', strict: true })
