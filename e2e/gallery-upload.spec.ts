@@ -159,3 +159,25 @@ test('여러 장 동시 선택 시 병렬 업로드되고 각 요청이 4.5MB �
     await deleteAlbum(page, title) // 이미지 4장 + 표지 R2 파일까지 연쇄 삭제
   }
 })
+
+test('앨범 수정 화면의 변경 저장이 앨범명을 바꾼다', async ({ page }) => {
+  test.skip(!email || !password, '.env.local에 E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD가 필요합니다')
+
+  await signIn(page)
+
+  const title = `e2e-앨범수정-${Date.now()}`
+  // 새 이름이 옛 이름을 포함해야 저장 성공·실패 어느 쪽이든 deleteAlbum(title)이 행을 찾는다.
+  const renamed = `${title}-변경`
+  const row = await createUnpublishedAlbum(page, title, await makeSmallJpeg(120, 120, 120))
+
+  try {
+    await row.getByRole('link', { name: '수정' }).click()
+    await page.waitForURL('**/admin/gallery/**/edit')
+    await page.fill('#title', renamed)
+    await page.getByRole('button', { name: '변경 저장' }).click()
+    await page.waitForURL('**/admin/gallery', { timeout: 60_000 })
+    await expect(page.getByRole('row').filter({ hasText: renamed })).toBeVisible({ timeout: 30_000 })
+  } finally {
+    await deleteAlbum(page, title)
+  }
+})
