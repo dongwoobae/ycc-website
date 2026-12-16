@@ -82,7 +82,8 @@ export default function AlbumForm({
       try {
         setProgress('앨범 저장 중...')
         await compressFormDataImage(formData, 'cover')
-        const targetAlbumId = albumId ?? (await submitAction(formData))
+        const createdAlbumId = await submitAction(formData)
+        const targetAlbumId = albumId ?? createdAlbumId
         if (!targetAlbumId) throw new Error('앨범 저장에 실패했습니다.')
 
         const failures = await uploadGalleryImages(
