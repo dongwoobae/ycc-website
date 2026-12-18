@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Container from '@/components/layout/Container'
 import PageHero from '@/components/layout/PageHero'
 import Reveal from '@/components/ui/Reveal'
-import { churchInfo, churchPhoneDisplay } from '@/lib/church'
+import { churchInfo } from '@/lib/church'
 
 export const metadata: Metadata = {
   title: 'FAQ · 자주 묻는 질문',
@@ -34,12 +34,12 @@ const groups: FaqGroup[] = [
       {
         question: '예배는 몇 시에 드리나요?',
         answer:
-          '주일예배는 주일 오전 11시, 찬양예배는 주일 오후 2시에 본당에서 드립니다. 수요예배는 수요일 오후 7시 30분, 새벽기도회는 화요일부터 주일까지 오전 5시에 있습니다.',
+          '주일예배는 1부 오전 9시와 2부 오전 11시, 찬양예배는 주일 오후 2시에 본당에서 드립니다. 수요예배는 수요일 오후 7시 30분, 새벽기도회는 화요일부터 주일까지 오전 5시 30분에 있습니다.',
       },
       {
         question: '몇 시까지 도착하면 좋을까요?',
         answer:
-          '주일예배는 오전 11시에 시작합니다. 처음 오시는 분은 10분 정도 일찍 오시면 안내를 받고 자리에 앉기 좋습니다.',
+          '주일예배는 1부 오전 9시, 2부 오전 11시에 시작합니다. 처음 오시는 분은 10분 정도 일찍 오시면 안내를 받고 자리에 앉기 좋습니다.',
       },
       {
         question: '예배는 얼마나 걸리나요?',
@@ -65,7 +65,7 @@ const groups: FaqGroup[] = [
       {
         question: '주일학교는 몇 시에 모이나요?',
         answer:
-          '유치부·아동부·중고등부는 주일 오전 9시에 각 부서실에서 모입니다. 청년부는 주일 오후 2시에 청년부실에서 모입니다.',
+          '유치부는 주일 오전 11시, 아동부·중고등부는 주일 오전 9시에 각 부서실에서 모입니다. 청년부는 주일 오후 2시에 청년부실에서 모입니다.',
       },
     ],
   },
@@ -78,7 +78,7 @@ const groups: FaqGroup[] = [
       },
       {
         question: '문의는 어디로 하면 되나요?',
-        answer: `교회 사무실 ${churchPhoneDisplay}으로 전화 주시면 친절히 안내해드립니다.`,
+        answer: `교회 사무실 ${churchInfo.phone}로 전화 주시면 친절히 안내해드립니다.`,
       },
     ],
   },

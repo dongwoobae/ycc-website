@@ -8,7 +8,7 @@ import Reveal from '@/components/ui/Reveal'
 import SectionTitle from '@/components/ui/SectionTitle'
 import { HomeButton } from '@/components/home/HomePrimitives'
 import { churchInfo } from '@/lib/church'
-import { adultWorshipSchedule } from '@/lib/worship'
+import { adultWorshipSchedule, getWorshipScheduleItem } from '@/lib/worship'
 import { staticImg } from '@/lib/static-images'
 
 export const metadata: Metadata = {
@@ -50,7 +50,7 @@ const faqs = [
   {
     question: '몇 시까지 도착하면 좋을까요?',
     answer:
-      '주일예배는 오전 11시에 시작합니다. 처음 오시는 분은 10분 정도 일찍 오시면 안내를 받고 자리에 앉기 좋습니다.',
+      '주일예배는 1부 오전 9시, 2부 오전 11시에 시작합니다. 처음 오시는 분은 10분 정도 일찍 오시면 안내를 받고 자리에 앉기 좋습니다.',
   },
   {
     question: '주차는 가능한가요?',
@@ -70,10 +70,16 @@ const faqs = [
   },
 ]
 
+// 장소·시간은 worship.ts 한 곳에서 가져와 /worship 시간표와 어긋나지 않게 한다.
+function nextGenInfo(name: string): string {
+  const item = getWorshipScheduleItem(name)
+  return `${item.place} · ${item.displayTime}`
+}
+
 const nextGen = [
-  { title: '유치부', photo: staticImg('/images/nextgen/kinder.webp'), info: '본당 1층 유치부실 · 주일 오전 9:00' },
-  { title: '아동부', photo: staticImg('/images/nextgen/children.webp'), info: '교육관 1층 · 주일 오전 9:00' },
-  { title: '중·고등부', photo: staticImg('/images/nextgen/youth.webp'), info: '교육관 지하 · 주일 오전 9:00' },
+  { title: '유치부', photo: staticImg('/images/nextgen/kinder.webp'), info: nextGenInfo('유치부') },
+  { title: '아동부', photo: staticImg('/images/nextgen/children.webp'), info: nextGenInfo('아동부') },
+  { title: '중·고등부', photo: staticImg('/images/nextgen/youth.webp'), info: nextGenInfo('중·고등부') },
 ]
 
 export default function NewFamilyPage() {

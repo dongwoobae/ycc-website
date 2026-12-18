@@ -3,7 +3,7 @@ import Container from '@/components/layout/Container'
 import PageHero from '@/components/layout/PageHero'
 import WorshipSubnav from '@/components/worship/WorshipSubnav'
 import Reveal from '@/components/ui/Reveal'
-import { adultWorshipSchedule, nextGenerationWorshipSchedule, type WorshipScheduleItem } from '@/lib/worship'
+import { getWorshipScheduleItem, type WorshipScheduleItem } from '@/lib/worship'
 import { churchInfo } from '@/lib/church'
 
 export const metadata: Metadata = {
@@ -14,12 +14,9 @@ export const metadata: Metadata = {
   },
 }
 
-const allSchedule: readonly WorshipScheduleItem[] = [...adultWorshipSchedule, ...nextGenerationWorshipSchedule]
-
+// 없는 이름은 조용히 빠지지 않고 빌드에서 오류가 나도록 getWorshipScheduleItem 을 쓴다.
 function pick(names: readonly string[]): WorshipScheduleItem[] {
-  return names
-    .map((name) => allSchedule.find((item) => item.name === name))
-    .filter((item): item is WorshipScheduleItem => Boolean(item))
+  return names.map(getWorshipScheduleItem)
 }
 
 interface WorshipSectionData {
@@ -34,7 +31,7 @@ const sections: WorshipSectionData[] = [
     id: 'sunday',
     title: '주일예배',
     description: '한 주의 첫날, 온 성도가 함께 하나님께 드리는 예배입니다.',
-    rows: pick(['주일예배', '찬양예배']),
+    rows: pick(['주일 1부 예배', '주일 2부 예배', '찬양예배']),
   },
   {
     id: 'school',

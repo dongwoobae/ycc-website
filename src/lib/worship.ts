@@ -136,10 +136,11 @@ export interface WorshipScheduleItem {
 }
 
 export const adultWorshipSchedule = [
-  { name: '주일예배', place: '본당', day: '주일', time: '오전 11:00', displayTime: '주일 오전 11:00' },
+  { name: '주일 1부 예배', place: '본당', day: '주일', time: '오전 9:00', displayTime: '주일 오전 9:00' },
+  { name: '주일 2부 예배', place: '본당', day: '주일', time: '오전 11:00', displayTime: '주일 오전 11:00' },
   { name: '찬양예배', place: '본당', day: '주일', time: '오후 2:00', displayTime: '주일 오후 2:00' },
   { name: '수요예배', place: '본당', day: '수요일', time: '오후 7:30', displayTime: '수요일 오후 7:30' },
-  { name: '새벽기도', place: '본당', day: '화-주일', time: '오전 5:00', displayTime: '화-주일 오전 5:00' },
+  { name: '새벽기도', place: '본당', day: '화-주일', time: '오전 5:30', displayTime: '화-주일 오전 5:30' },
   { name: '청춘교실', place: '유치부실', day: '금요일', time: '오전 10:00', displayTime: '금요일 오전 10:00' },
   {
     name: '금요기도회',
@@ -151,7 +152,7 @@ export const adultWorshipSchedule = [
 ] as const satisfies readonly WorshipScheduleItem[]
 
 export const nextGenerationWorshipSchedule = [
-  { name: '유치부', place: '본당 1층 유치부실', day: '주일', time: '오전 9:00', displayTime: '주일 오전 9:00' },
+  { name: '유치부', place: '본당 1층 유치부실', day: '주일', time: '오전 11:00', displayTime: '주일 오전 11:00' },
   { name: '아동부', place: '교육관 1층', day: '주일', time: '오전 9:00', displayTime: '주일 오전 9:00' },
   { name: '중·고등부', place: '교육관 지하', day: '주일', time: '오전 9:00', displayTime: '주일 오전 9:00' },
   { name: '청년부', place: '청년부실', day: '주일', time: '오후 2:00', displayTime: '주일 오후 2:00' },
