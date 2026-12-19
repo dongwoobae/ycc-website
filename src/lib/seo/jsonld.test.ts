@@ -29,6 +29,12 @@ describe('buildChurchJsonLd', () => {
     expect(Array.isArray(ld.sameAs)).toBe(true)
     expect((ld.sameAs as string[]).some((u) => u.includes('youtube'))).toBe(true)
   })
+
+  it('전화와 팩스 번호를 함께 싣는다', () => {
+    const ld = buildChurchJsonLd()
+    expect(ld.telephone).toBe(churchInfo.phone)
+    expect(ld.faxNumber).toBe('053-337-5693')
+  })
 })
 
 describe('normalizeUploadDate', () => {

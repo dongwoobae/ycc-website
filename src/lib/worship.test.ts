@@ -20,7 +20,7 @@ import {
 
 describe('worship schedule', () => {
   it('keeps public worship schedules complete and displayable', () => {
-    expect(adultWorshipSchedule).toHaveLength(6)
+    expect(adultWorshipSchedule).toHaveLength(8)
     expect(nextGenerationWorshipSchedule).toHaveLength(4)
     for (const item of [...adultWorshipSchedule, ...nextGenerationWorshipSchedule]) {
       expect(item).toMatchObject({
@@ -33,8 +33,45 @@ describe('worship schedule', () => {
     }
   })
 
+  // 2027 새벽기도: 화요일~토요일 오전 5:30 (주일 새벽은 없음).
   it('uses the same 새벽기도 time everywhere', () => {
-    expect(getWorshipScheduleItem('새벽기도').displayTime).toBe('화-주일 오전 5:00')
+    expect(getWorshipScheduleItem('새벽기도')).toMatchObject({ day: '화-토', displayTime: '화-토 오전 5:30' })
+  })
+
+  // 2027 금요일 밤: 매월 첫째 금요일은 전교인기도회, 나머지 금요일은 금요기도회. 둘 다 오후 7:30.
+  it('splits 금요일 밤 into 전교인기도회(첫째 주)와 금요기도회(그 외)', () => {
+    expect(getWorshipScheduleItem('전교인기도회')).toMatchObject({
+      place: '본당',
+      displayTime: '매월 첫째 금요일 오후 7:30',
+    })
+    expect(getWorshipScheduleItem('금요기도회')).toMatchObject({
+      place: '본당',
+      displayTime: '첫째 주 외 금요일 오후 7:30',
+    })
+  })
+
+  it('keeps the footer five as 주일 1부·2부·찬양·수요·새벽', () => {
+    expect(adultWorshipSchedule.slice(0, 5).map((item) => item.name)).toEqual([
+      '주일 1부 예배',
+      '주일 2부 예배',
+      '찬양예배',
+      '수요예배',
+      '새벽기도',
+    ])
+  })
+
+  // 2026-12 주일 오전 9시 예배 신설: 9시 = 1부, 기존 11시 = 2부.
+  it('splits 주일 오전 예배 into 1부(9시)·2부(11시)', () => {
+    expect(getWorshipScheduleItem('주일 1부 예배')).toMatchObject({ place: '본당', displayTime: '주일 오전 9:00' })
+    expect(getWorshipScheduleItem('주일 2부 예배')).toMatchObject({ place: '본당', displayTime: '주일 오전 11:00' })
+    expect(adultWorshipSchedule.slice(0, 2).map((item) => item.name)).toEqual(['주일 1부 예배', '주일 2부 예배'])
+    expect(() => getWorshipScheduleItem('주일예배')).toThrow()
+  })
+
+  it('moves only 유치부 to 주일 오전 11시', () => {
+    expect(getWorshipScheduleItem('유치부').displayTime).toBe('주일 오전 11:00')
+    expect(getWorshipScheduleItem('아동부').displayTime).toBe('주일 오전 9:00')
+    expect(getWorshipScheduleItem('중·고등부').displayTime).toBe('주일 오전 9:00')
   })
 })
 

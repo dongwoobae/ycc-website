@@ -30,6 +30,8 @@ export default function Footer() {
             {churchInfo.address}
             <br />
             전화 {churchInfo.phone}
+            <br />
+            팩스 {churchInfo.fax}
           </address>
 
           <div className="mt-6 flex items-center gap-4">
@@ -59,7 +61,8 @@ export default function Footer() {
         <div>
           <h3 className="text-[12.5px] font-bold uppercase tracking-[0.2em] text-gold">Worship</h3>
           <ul className="mt-4 space-y-2">
-            {adultWorshipSchedule.slice(0, 4).map((item) => (
+            {/* 주일 1부·2부·찬양·수요·새벽까지 정기 예배 5개 */}
+            {adultWorshipSchedule.slice(0, 5).map((item) => (
               <li key={item.name}>
                 {item.name}: {item.displayTime}
               </li>

@@ -1,13 +1,12 @@
-import { adultWorshipSchedule } from '@/lib/worship'
+import { getWorshipScheduleItem } from '@/lib/worship'
 
 // 주보마다 바뀌지 않는 고정 일정이라 worship.ts 에서 그대로 가져온다.
 // 관리자가 매주 다시 입력할 이유가 없다.
-const shown = ['주일예배', '찬양예배', '수요예배'] as const
+// 없는 이름은 조용히 빠지지 않고 빌드에서 오류가 나도록 getWorshipScheduleItem 을 쓴다.
+const shown = ['주일 1부 예배', '주일 2부 예배', '찬양예배', '수요예배'] as const
 
 export default function BulletinWorshipTimes() {
-  const items = shown
-    .map((name) => adultWorshipSchedule.find((item) => item.name === name))
-    .filter((item): item is (typeof adultWorshipSchedule)[number] => Boolean(item))
+  const items = shown.map(getWorshipScheduleItem)
 
   return (
     <section className="rounded-2xl bg-beige p-6">
