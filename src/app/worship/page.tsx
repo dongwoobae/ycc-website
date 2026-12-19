@@ -59,7 +59,8 @@ const sections: WorshipSectionData[] = [
   {
     id: 'friday',
     title: '금요기도회',
-    description: '매주 금요일 저녁, 함께 모여 기도합니다. 매월 첫째 금요일은 온 교우가 함께하는 전교인기도회로 모입니다.',
+    description:
+      '매주 금요일 저녁, 함께 모여 기도합니다. 매월 첫째 금요일은 온 교우가 함께하는 전교인기도회로 모입니다.',
     rows: pick(['전교인기도회', '금요기도회']),
   },
   {
