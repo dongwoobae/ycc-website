@@ -82,6 +82,7 @@ export default function VisitBlock({
                     카카오맵 길찾기
                   </a>
                 </div>
+                <p className="mt-3 text-sm text-ink-muted">Fax {churchInfo.fax}</p>
               </VisitInfo>
               {showPastorKakao ? <PastorKakaoCard /> : null}
             </div>

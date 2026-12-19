@@ -14,6 +14,7 @@ export function buildChurchJsonLd(): JsonLdObject {
     logo: absoluteUrl('/brand/pck-icon-512.png'),
     image: absoluteUrl('/brand/pck-og-v2.png'),
     telephone: churchInfo.phone,
+    faxNumber: churchInfo.fax,
     address: {
       '@type': 'PostalAddress',
       streetAddress: churchInfo.address,

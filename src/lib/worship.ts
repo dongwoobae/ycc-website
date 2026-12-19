@@ -140,14 +140,22 @@ export const adultWorshipSchedule = [
   { name: '주일 2부 예배', place: '본당', day: '주일', time: '오전 11:00', displayTime: '주일 오전 11:00' },
   { name: '찬양예배', place: '본당', day: '주일', time: '오후 2:00', displayTime: '주일 오후 2:00' },
   { name: '수요예배', place: '본당', day: '수요일', time: '오후 7:30', displayTime: '수요일 오후 7:30' },
-  { name: '새벽기도', place: '본당', day: '화-주일', time: '오전 5:30', displayTime: '화-주일 오전 5:30' },
+  { name: '새벽기도', place: '본당', day: '화-토', time: '오전 5:30', displayTime: '화-토 오전 5:30' },
   { name: '청춘교실', place: '유치부실', day: '금요일', time: '오전 10:00', displayTime: '금요일 오전 10:00' },
+  // 금요일 밤은 매주 모인다: 첫째 금요일은 온 교우가 모이는 전교인기도회, 나머지 금요일은 금요기도회.
   {
-    name: '금요기도회',
+    name: '전교인기도회',
     place: '본당',
     day: '매월 첫째 금요일',
     time: '오후 7:30',
     displayTime: '매월 첫째 금요일 오후 7:30',
+  },
+  {
+    name: '금요기도회',
+    place: '본당',
+    day: '첫째 주 외 금요일',
+    time: '오후 7:30',
+    displayTime: '첫째 주 외 금요일 오후 7:30',
   },
 ] as const satisfies readonly WorshipScheduleItem[]
 

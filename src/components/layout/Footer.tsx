@@ -30,6 +30,8 @@ export default function Footer() {
             {churchInfo.address}
             <br />
             전화 {churchInfo.phone}
+            <br />
+            팩스 {churchInfo.fax}
           </address>
 
           <div className="mt-6 flex items-center gap-4">
