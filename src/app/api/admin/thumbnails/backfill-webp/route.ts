@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server'
-import { revalidatePath } from 'next/cache'
 import { eq } from 'drizzle-orm'
 import { requireAdmin } from '@/lib/dal'
 import { db } from '@/lib/db'
 import { sermons } from '@/lib/db/schema'
 import { keyFromUrl, uploadToR2 } from '@/lib/r2'
+import { revalidateSermonPaths } from '@/lib/sermons/revalidate'
 import { toWebp } from '@/lib/thumbnails/webp'
 import { log } from '@/lib/logger'
 
@@ -57,10 +57,7 @@ export async function POST() {
     session.user.id,
   )
 
-  if (converted > 0) {
-    revalidatePath('/')
-    revalidatePath('/sermons')
-  }
+  if (converted > 0) revalidateSermonPaths()
 
   return NextResponse.json({ total: rows.length, converted, skipped, failed })
 }
