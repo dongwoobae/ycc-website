@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
 import Container from '@/components/layout/Container'
+import NoticeBanner from '@/components/layout/NoticeBanner'
 import PageHero from '@/components/layout/PageHero'
 import WorshipSubnav from '@/components/worship/WorshipSubnav'
 import Reveal from '@/components/ui/Reveal'
 import { getWorshipScheduleItem, type WorshipScheduleItem } from '@/lib/worship'
 import { churchInfo } from '@/lib/church'
+import { isNoticeActive } from '@/lib/notice'
 
 export const metadata: Metadata = {
   title: '예배 시간',
@@ -13,6 +15,9 @@ export const metadata: Metadata = {
     canonical: '/worship',
   },
 }
+
+// 안내 띠가 끝난 뒤 정적 HTML 에서도 빠지게 한다.
+export const revalidate = 3600
 
 // 없는 이름은 조용히 빠지지 않고 빌드에서 오류가 나도록 getWorshipScheduleItem 을 쓴다.
 function pick(names: readonly string[]): WorshipScheduleItem[] {
@@ -93,6 +98,7 @@ export default function WorshipPage() {
         subtitle={`${churchInfo.name}의 예배와 모임을 요일·시간·장소와 함께 안내합니다.`}
       />
       <WorshipSubnav />
+      {isNoticeActive() ? <NoticeBanner /> : null}
       <div className="py-20 sm:py-24">
         <Container size="wide">
           <div className="grid gap-6 md:grid-cols-2">
