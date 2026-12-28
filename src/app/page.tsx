@@ -4,8 +4,10 @@ import Manifesto from '@/components/home/Manifesto'
 import FullBleedBand from '@/components/home/FullBleedBand'
 import EntryCards from '@/components/home/EntryCards'
 import HomeBulletinCard from '@/components/home/HomeBulletinCard'
+import NoticeBanner from '@/components/layout/NoticeBanner'
 import { getLatestBulletin } from '@/lib/data/bulletins'
 import { getLatestSermons } from '@/lib/data/sermons'
+import { isNoticeActive } from '@/lib/notice'
 
 export const metadata: Metadata = {
   alternates: {
@@ -31,7 +33,7 @@ export default async function HomePage() {
 
   return (
     <div>
-      <ImmersiveHero />
+      <ImmersiveHero notice={isNoticeActive() ? <NoticeBanner /> : null} />
       <Manifesto />
       <FullBleedBand />
       <EntryCards sermonSummary={sermonSummary} />

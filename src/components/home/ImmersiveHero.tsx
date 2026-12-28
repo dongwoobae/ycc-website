@@ -1,15 +1,19 @@
-import { Fragment } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import Container from '@/components/layout/Container'
 import Reveal from '@/components/ui/Reveal'
 import { churchInfo } from '@/lib/church'
 
 // 홈 #1 — PDF 수정요청: Welcome to + 교회명만 남김(태그라인·버튼 제거).
 // 2026-12 교회 요청: 금색 선 아래에 그해 교회 표어와 본문 말씀을 둔다.
-export default function ImmersiveHero() {
+// notice 는 고정 헤더 바로 아래에 붙는 안내 띠다. 낮은 화면에서 글자를 덮지 않도록 본문을 내린다.
+export default function ImmersiveHero({ notice }: { notice?: ReactNode }) {
   const { motto } = churchInfo
 
   return (
-    <section className="relative isolate flex min-h-[620px] h-[100svh] items-center overflow-hidden bg-beige text-ink">
+    <section
+      className={`relative isolate flex min-h-[620px] h-[100svh] items-center overflow-hidden bg-beige text-ink ${notice ? 'pt-24' : ''}`}
+    >
+      {notice ? <div className="absolute inset-x-0 top-20 z-10">{notice}</div> : null}
       <Container size="wide" className="text-center">
         <Reveal delay={60}>
           <p className="text-[clamp(13px,1.6vw,16px)] font-extrabold uppercase tracking-[0.3em] text-gold-deep">
