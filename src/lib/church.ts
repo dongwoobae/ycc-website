@@ -6,8 +6,8 @@ export const churchInfo = {
   denomination: '대한예수교장로회',
   description: `${CHURCH_NAME} 공식 홈페이지입니다.`,
   address: '경북 영천시 완산중앙8길 21',
-  phone: '053-337-5692',
-  fax: '053-337-5693',
+  phone: '054-337-5692',
+  fax: '054-337-5693',
   // 해마다 바뀌는 교회 표어. 홈 첫 화면에 쓴다. 원본: [현수막]2027교회표어.
   // phrases 는 좁은 화면에서도 구절 중간이 끊기지 않게 나눈 단위다.
   motto: {
