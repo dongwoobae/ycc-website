@@ -33,7 +33,7 @@ describe('buildChurchJsonLd', () => {
   it('전화와 팩스 번호를 함께 싣는다', () => {
     const ld = buildChurchJsonLd()
     expect(ld.telephone).toBe(churchInfo.phone)
-    expect(ld.faxNumber).toBe('053-337-5693')
+    expect(ld.faxNumber).toBe('054-337-5693')
   })
 })
 
