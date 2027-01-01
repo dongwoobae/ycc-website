@@ -5,6 +5,7 @@ import type { YouTubeVideo } from './types'
 interface RawVideoInfo {
   id?: unknown
   title?: unknown
+  description?: unknown
   lengthSeconds?: unknown
   publishDate?: unknown
   uploadDate?: unknown
@@ -32,6 +33,7 @@ export function normalizeVideoInfo(raw: unknown): YouTubeVideo | null {
   return {
     videoId,
     title: typeof it.title === 'string' ? it.title : '',
+    description: typeof it.description === 'string' ? it.description : undefined,
     publishedAt: toUtcIso(it.publishDate ?? it.uploadDate),
     thumbnailUrl: thumbnailUrlFor(videoId),
     durationSeconds: Number.isFinite(length) ? length : 0,

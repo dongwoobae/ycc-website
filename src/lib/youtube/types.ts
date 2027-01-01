@@ -2,6 +2,8 @@
 export interface YouTubeVideoCandidate {
   videoId: string
   title: string
+  /** 영상 설명란. 채널 목록 조회(yt-api channel/videos)는 늘 빈 값을 주므로 담지 않는다. */
+  description?: string
   publishedAt: string
 }
 

@@ -2,7 +2,7 @@ import { log } from '@/lib/logger'
 import { publishJob, RETRY_DELAY_SECONDS, verifyQStash } from '@/lib/qstash'
 import { insertSermon, sermonExists } from '@/lib/sermons/ingest'
 import { revalidateSermonPaths } from '@/lib/sermons/revalidate'
-import { classifyByTitle } from '@/lib/sermons/classify-title'
+import { classifyVideo } from '@/lib/sermons/classify-title'
 import { expectsAutoSummary } from '@/lib/worship'
 import { fetchVideoInfo } from '@/lib/youtube/rapidapi-video'
 
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     return Response.json({ ok: false, error: 'video not found' }, { status: 200 })
   }
 
-  const worshipType = classifyByTitle(video.title)
+  const worshipType = classifyVideo(video)
   const sermonId = await insertSermon(video, worshipType, 'websub')
   // 자동 등록분이 ISR 1시간 주기를 기다리지 않고 즉시 공개 페이지에 노출되게 한다.
   if (sermonId) revalidateSermonPaths(sermonId)
