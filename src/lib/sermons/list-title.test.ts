@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cleanSermonTitle, sermonListTitle } from './list-title'
+import { cleanSermonTitle, sermonListTitle, sermonTitleIncludes } from './list-title'
 
 describe('cleanSermonTitle', () => {
   it('keeps text after the first slash', () => {
@@ -43,5 +43,18 @@ describe('sermonListTitle', () => {
   })
   it('falls back to cleaned title when no override', () => {
     expect(sermonListTitle({ title: '영천중앙교회 260621 주일예배 / 채우심', displayTitle: null })).toBe('채우심')
+  })
+})
+
+describe('sermonTitleIncludes', () => {
+  const sermon = { title: '나눔에 참여하라 ㅣ 빌립보서 4:14~23 ㅣ 영천중앙교회', displayTitle: null }
+
+  it('화면에서 뗀 성경 본문으로도 찾는다', () => {
+    expect(sermonTitleIncludes(sermon, '나눔')).toBe(true)
+    expect(sermonTitleIncludes(sermon, '빌립보서')).toBe(true)
+    expect(sermonTitleIncludes(sermon, '로마서')).toBe(false)
+  })
+  it('관리자가 지정한 표시 제목으로도 찾는다', () => {
+    expect(sermonTitleIncludes({ ...sermon, displayTitle: 'DNA of Joy' }, 'dna')).toBe(true)
   })
 })

@@ -7,7 +7,7 @@ import SermonCard from '@/components/sermons/SermonCard'
 import SermonsPagination from '@/components/sermons/SermonsPagination'
 import SermonsToolbar, { type SortOrder } from '@/components/sermons/SermonsToolbar'
 import { SERMONS_PAGE_SIZE } from '@/components/sermons/SermonsGridSkeleton'
-import { sermonListTitle } from '@/lib/sermons/list-title'
+import { sermonTitleIncludes } from '@/lib/sermons/list-title'
 import {
   eventSectionScope,
   isPublicWorshipType,
@@ -43,7 +43,7 @@ export default function SermonsGrid({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     const list = (selected ? scoped.filter((s) => s.worshipType === selected) : scoped).filter(
-      (s) => !q || sermonListTitle(s).toLowerCase().includes(q) || (s.summary ?? '').toLowerCase().includes(q),
+      (s) => !q || sermonTitleIncludes(s, q) || (s.summary ?? '').toLowerCase().includes(q),
     )
     return [...list].sort((a, b) =>
       sort === 'newest' ? b.sermonDate.localeCompare(a.sermonDate) : a.sermonDate.localeCompare(b.sermonDate),
