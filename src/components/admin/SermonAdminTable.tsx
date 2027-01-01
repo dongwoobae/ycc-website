@@ -3,7 +3,7 @@
 import { useState, useTransition } from 'react'
 import Link from 'next/link'
 import { togglePublishAction } from '@/lib/actions/sermons'
-import { sermonListTitle } from '@/lib/sermons/list-title'
+import { sermonListTitle, sermonTitleIncludes } from '@/lib/sermons/list-title'
 import { SUMMARY_STATUS_META } from '@/lib/sermons/summary-status'
 import { worshipTypes } from '@/lib/worship'
 import { useSermonSync } from './useSermonSync'
@@ -67,7 +67,7 @@ export default function SermonAdminTable({ rows }: { rows: Row[] }) {
 
   const q = query.trim().toLowerCase()
   const filtered = rows.filter((row) => {
-    if (q && !sermonListTitle(row).toLowerCase().includes(q)) return false
+    if (q && !sermonTitleIncludes(row, q)) return false
     if (worshipFilter !== '전체' && row.worshipType !== worshipFilter) return false
     return true
   })

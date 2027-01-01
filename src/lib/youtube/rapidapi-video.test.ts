@@ -20,6 +20,12 @@ describe('normalizeVideoInfo', () => {
     })
   })
 
+  it('keeps the description, which names the service when the title does not', () => {
+    const description = '⛪ 영천중앙교회 수요예배 오후 7시 30분'
+    expect(normalizeVideoInfo({ id: 'a', title: 't', description })?.description).toBe(description)
+    expect(normalizeVideoInfo({ id: 'a', title: 't', description: null })?.description).toBeUndefined()
+  })
+
   it('returns null for error responses without id', () => {
     expect(normalizeVideoInfo({ error: 'Video unavailable', code: '403' })).toBeNull()
     expect(normalizeVideoInfo(null)).toBeNull()

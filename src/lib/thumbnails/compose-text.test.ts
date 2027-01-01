@@ -24,6 +24,12 @@ describe('composeThumbnailText', () => {
     expect(r.headline).toBe('원제목')
   })
 
+  it('displayTitle 없으면 목록과 같은 정리된 제목을 쓴다', async () => {
+    const title = '나눔에 참여하라 ㅣ 빌립보서 4:14~23 ㅣ 영천중앙교회'
+    const r = await composeThumbnailText('classic', { ...sermon, title, displayTitle: null }, vi.fn())
+    expect(r.headline).toBe('나눔에 참여하라')
+  })
+
   it('후킹형: headlineFn 결과를 headline으로 사용', async () => {
     const headlineFn = vi.fn().mockResolvedValue('이게 진짜 복입니다')
     const r = await composeThumbnailText('hook', sermon, headlineFn)

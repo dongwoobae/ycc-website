@@ -6,7 +6,7 @@ import { expectsAutoSummary } from '@/lib/worship'
 import { fetchVideoDetails, listUploadCandidates, toYouTubeVideo, type VideoDetail } from '@/lib/youtube/data-api'
 import { fetchChannelVideos } from '@/lib/youtube/rapidapi-channel'
 import type { YouTubeVideoCandidate } from '@/lib/youtube/types'
-import { classifyByTitle } from './classify-title'
+import { classifyVideo } from './classify-title'
 import { insertSermon } from './ingest'
 import { revalidateSermonPaths } from './revalidate'
 
@@ -105,7 +105,7 @@ export async function reconcileSermons(): Promise<{ checked: number; inserted: n
     if (detail.isLiveOrUpcoming) continue
 
     const video = toYouTubeVideo(candidate, detail)
-    const worshipType = classifyByTitle(video.title)
+    const worshipType = classifyVideo(video)
     let sermonId: string
     try {
       // 실패 사유는 insertSermon이 남긴다. 여기서는 한 건의 실패로 남은 누락분까지 놓치지 않게만 한다.

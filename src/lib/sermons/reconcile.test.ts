@@ -79,6 +79,25 @@ describe('reconcileSermons — Data API 주경로', () => {
     expect(publishJob).toHaveBeenCalledWith('fetch-transcript', { sermonId: 'sid', videoId: 'missing-1', attempt: 0 })
   })
 
+  it('제목에 예배명이 없으면 설명란으로 분류하고 요약까지 잇는다', async () => {
+    vi.mocked(listUploadCandidates).mockResolvedValue([
+      {
+        ...candidate('missing-1', '나눔에 참여하라 ㅣ 빌립보서 4:14~23 ㅣ 영천중앙교회'),
+        description: '⛪ 영천중앙교회 수요예배 오후 7시 30분',
+      },
+    ])
+    vi.mocked(fetchVideoDetails).mockResolvedValue(new Map([['missing-1', detail()]]))
+
+    await reconcileSermons()
+
+    expect(insertSermon).toHaveBeenCalledWith(
+      expect.objectContaining({ videoId: 'missing-1' }),
+      '수요예배',
+      'reconcile',
+    )
+    expect(publishJob).toHaveBeenCalledWith('fetch-transcript', { sermonId: 'sid', videoId: 'missing-1', attempt: 0 })
+  })
+
   it('누락분이 없으면 videos.list를 호출하지 않는다', async () => {
     vi.mocked(listUploadCandidates).mockResolvedValue([candidate('existing-video', '주일예배 - 이미 있음')])
 

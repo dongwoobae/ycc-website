@@ -48,6 +48,14 @@ describe('normalizePlaylistItems', () => {
     ])
   })
 
+  it('설명란을 함께 담는다 — 제목에 예배명이 없을 때 분류에 쓴다', () => {
+    const description = '⛪ 영천중앙교회 수요예배 오후 7시 30분'
+    const [video] = normalizePlaylistItems({
+      items: [{ snippet: { title: 't', description }, contentDetails: { videoId: 'a' } }],
+    })
+    expect(video?.description).toBe(description)
+  })
+
   it('videoId가 없는 항목과 비배열 응답은 버린다', () => {
     expect(normalizePlaylistItems({ items: [{ snippet: { title: 't' } }] })).toEqual([])
     expect(normalizePlaylistItems({})).toEqual([])

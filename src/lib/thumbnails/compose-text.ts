@@ -1,3 +1,4 @@
+import { sermonListTitle } from '@/lib/sermons/list-title'
 import { extractScripture } from './scripture'
 import type { ThumbnailStyle, ThumbnailText } from './types'
 
@@ -20,5 +21,5 @@ export async function composeThumbnailText(
     const headline = await headlineFn(sermon)
     return { headline, scripture }
   }
-  return { headline: sermon.displayTitle?.trim() || sermon.title, scripture }
+  return { headline: sermonListTitle(sermon), scripture }
 }

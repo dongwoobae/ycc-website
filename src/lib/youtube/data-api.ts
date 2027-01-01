@@ -26,7 +26,7 @@ export function parseIsoDuration(value: unknown): number | null {
 }
 
 interface RawPlaylistItem {
-  snippet?: { title?: unknown }
+  snippet?: { title?: unknown; description?: unknown }
   contentDetails?: { videoId?: unknown; videoPublishedAt?: unknown }
 }
 
@@ -44,6 +44,7 @@ export function normalizePlaylistItems(raw: unknown): YouTubeVideoCandidate[] {
     out.push({
       videoId,
       title: typeof it.snippet?.title === 'string' ? it.snippet.title : '',
+      description: typeof it.snippet?.description === 'string' ? it.snippet.description : undefined,
       publishedAt: typeof it.contentDetails?.videoPublishedAt === 'string' ? it.contentDetails.videoPublishedAt : '',
     })
   }
