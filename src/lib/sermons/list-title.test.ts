@@ -5,8 +5,18 @@ describe('cleanSermonTitle', () => {
   it('keeps text after the first slash', () => {
     expect(cleanSermonTitle('영천중앙교회 260617 수요예배 / [공공성] 공공성은 언어')).toBe('[공공성] 공공성은 언어')
   })
-  it('returns full title when no slash', () => {
-    expect(cleanSermonTitle('영천중앙교회 260614 1여전되회 특송')).toBe('영천중앙교회 260614 1여전되회 특송')
+  it('슬래시가 없으면 앞의 교회 이름과 날짜만 뗀다', () => {
+    expect(cleanSermonTitle('영천중앙교회 261225 성탄축하 발표회')).toBe('성탄축하 발표회')
+    expect(cleanSermonTitle('영천중앙교회 260614 1여전도회 특송')).toBe('1여전도회 특송')
+  })
+  it('슬래시 뒤에 주제가 비어 있으면 예배명을 남긴다', () => {
+    expect(cleanSermonTitle('영천중앙교회 260916 수요예배 /')).toBe('수요예배')
+  })
+  it('떼어 낼 것이 없거나 떼면 비는 제목은 원본 그대로 둔다', () => {
+    expect(cleanSermonTitle('창립기념 행사')).toBe('창립기념 행사')
+    expect(cleanSermonTitle('영천중앙교회 2026_1분기_사역 보고')).toBe('영천중앙교회 2026_1분기_사역 보고')
+    expect(cleanSermonTitle('영천중앙교회 260916')).toBe('영천중앙교회 260916')
+    expect(cleanSermonTitle('/')).toBe('/')
   })
 })
 
